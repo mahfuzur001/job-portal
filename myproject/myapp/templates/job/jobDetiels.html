@@ -1,0 +1,59 @@
+{% extends "master/base.html" %}
+{% block body %}
+
+<style>
+    /* আপনার আগের স্টাইলগুলো এখানে থাকবে */
+    .filter-section { margin-bottom: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px; }
+    table { font-family: Arial, sans-serif; border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ddd; padding: 8px; }
+    tr:nth-child(even){background-color: #f2f2f2;}
+    th { padding: 12px; text-align: left; background-color: #04AA6D; color: white; }
+    .btn-add { background: #04AA6D; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; display: inline-block; margin-bottom: 10px; }
+</style>
+
+<h1>Job List Table</h1>
+
+{% if user.user_type == 'recruitor' %}
+    <a href="{% url 'jobAdd' %}" class="btn-add">Add New Job</a>
+{% endif %}
+
+<div class="filter-section">
+    <form action="" method="get">
+        <label for="recruitor">Filter by Recruiter:</label>
+        <select id="recruitor" name="recruitor_id">
+            <option value="">---- All Recruiters ----</option>
+            {% for rec in recruitors %}
+                <option value="{{ rec.id }}" {% if selected_recruitor_id == rec.id %}selected{% endif %}>
+                    {{ rec.username }}
+                </option>
+            {% endfor %}
+        </select>
+        <input type="submit" value="Filter" style="cursor:pointer; padding: 5px 15px;">
+        <a href="{% url 'jobDetiels' %}" style="font-size: 12px; margin-left: 10px;">Clear Filter</a>
+    </form>
+</div>
+
+<table>
+  <tr>
+    <th>Title</th>
+    <th>Description</th>
+    <th>Salary</th>
+    <th>Location</th>
+    <th>Recruiter Name</th>
+  </tr>
+  {% for j in job %}
+  <tr>
+    <td>{{ j.title }}</td>
+    <td>{{ j.description }}</td>
+    <td>${{ j.salary }}</td>
+    <td>{{ j.location }}</td>
+    <td>{{ j.user.username }}</td>
+  </tr>
+  {% empty %}
+  <tr>
+      <td colspan="5" style="text-align: center;">No jobs found.</td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock body %}

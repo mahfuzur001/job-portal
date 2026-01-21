@@ -1,0 +1,56 @@
+{% extends "master/base.html" %}
+
+{% block body %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            {% if user.image %}
+                <img src="{{ user.image.url }}" alt="{{ user.username }}'s Profile Image" class="profile-img">
+            {% else %}
+                <div class="profile-img-placeholder">{{ user.username}}</div>
+            {% endif %}
+        </div>
+        
+        <div class="profile-content">
+            <h1>{{ user.username }}</h1>
+            <p class="email-text">{{ user.email }}</p>
+            
+            <hr>
+            
+            <div class="profile-actions">
+                
+                <a class="btn btn-primary" href="{% url 'changePassword' %}" class="btn btn-outline">Change Password</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+   {% if user.user_type == 'recruitor' %}
+   <h1>A Fancy Table</h1>
+
+<table>
+  <tr>
+    <th>Title:</th>
+    <th>Description:</th>
+    <th>Salary:</th>
+    <th>Location:</th>
+    <th>Actions:</th>
+  </tr>
+  {% for j in job %}
+  <tr>
+    <td>{{ j.title }}</td>
+    <td>{{ j.description }}</td>
+    <td>{{ j.salary }}</td>
+    <td>{{ j.location }}</td>
+    <td>
+        <a href="#">view</a> |<a href="#">Edit</a> | <a href="{% url 'myjobDelete' j.id %}">Delete</a>
+    </td>
+  </tr>
+    {% endfor %}
+  
+  
+</table>
+{% endif %}
+</body>
+</html>
+{% endblock body %}

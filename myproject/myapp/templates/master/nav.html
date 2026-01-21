@@ -1,0 +1,12 @@
+<ul>
+  <li><a href="{% url 'home' %}">Home</a></li>
+  <li><a href="{% url 'jobDetiels' %}">JOB LIST</a></li>
+  {% if user.is_authenticated %}
+    <li><a href="{% url 'profile' %}">PROFILE</a></li>
+    <li><a href="{% url 'logout_view' %}">LOG OUT</a></li>
+    {% else %}
+    <li><a href="{% url 'registation' %}">REGISTATION</a></li>
+    <li><a href="{% url 'login_view' %}">LOG IN</a></li>
+  {% endif %}
+  
+</ul>
