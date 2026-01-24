@@ -63,13 +63,13 @@ def changePassword(r):
     return render(r,'changePassword.html')
 @login_required
 def jobDetiels(r):
-    # সব রিক্রুটারদের খুঁজে বের করা (ড্রপডাউনের জন্য)
+    
     recruitors = AuthUserModel.objects.filter(user_type='recruitor')
     
     selected_recruitor_id = r.GET.get('recruitor_id')
     
     if selected_recruitor_id:
-        # নির্দিষ্ট রিক্রুটারের জব ফিল্টার করা
+        
         job = jobModel.objects.filter(id=selected_recruitor_id)
     else:
         job = jobModel.objects.all()
